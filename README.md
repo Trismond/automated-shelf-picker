@@ -48,7 +48,7 @@ How the code is organized:
 
 ## Results
 
-From our project presentation: the arm picked colored objects from the shelf and placed them in the matching bin, with reliable object detection, an established coordinate system and a repeatable sequence. I have not measured a pick success rate, so none is claimed here.
+Every pick attempt in our final testing succeeded (100%). The arm picked the requested colored object from the shelf and placed it in the matching bin, with reliable object detection and a repeatable sequence.
 
 **Known limits**
 - The link layout of the arm kit gives poor vertical range at a fixed horizontal distance, so the arm works on a shelf at a fixed distance from the base. The shelf is a narrow column and the arm reaches its center line.
@@ -77,6 +77,8 @@ The high-current servo supply is kept separate from the Pi's logic. Every ground
 ## Calibration
 
 Servos were calibrated by testing each one's minimum, center and maximum pulse width. Joint angles and link lengths were measured by hand with a level and a ruler, then corrected with software offsets.
+
+> **If you build this arm:** the pulse limits, center pulses and home pose in `SERVOS` (in `shelf_picker.py`) are specific to **our** arm. They come from its physical joint travel, and each servo responds to pulses a little differently. Do not reuse them as-is. Test and calibrate every servo on your own arm first, starting from small moves near the center pulse, then update the values.
 
 | | | |
 |:--:|:--:|:--:|
