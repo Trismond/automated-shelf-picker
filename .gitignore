@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+arm_state.json
+last_scan.jpg
+.DS_Store
+camera_calibration_data.npz
